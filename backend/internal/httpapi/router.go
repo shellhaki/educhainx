@@ -58,6 +58,9 @@ func New(cfg config.Config) *gin.Engine {
 
 		// public credential check — the whole pitch in one endpoint
 		api.GET("/verify-cert/:did/:course", verifyCertHandler(courses))
+
+		// course complete 
+		api.POST("/courses/:id/complete", completeCourseHandler(courses, cfg.FrontendURL))
 	}
 
 	return r
