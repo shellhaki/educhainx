@@ -11,6 +11,7 @@ type Config struct {
 	ProgramID     string
 	RegistryCSV   string // path to the managed allowlist — our fallback until a real uni API exists
 	RedisURL      string
+	FrontendURL		string
 }
 
 func Load() Config {
@@ -22,6 +23,7 @@ func Load() Config {
 		ProgramID:     env("SOLANA_PROGRAM_ID", "Edu1111111111111111111111111111111111111111"),
 		RegistryCSV:   env("REGISTRY_CSV", "internal/verify/registry.csv"),
 		RedisURL:      env("REDIS_URL", "redis://localhost:6379"),
+		FrontendURL:	 env("FRONTEND_URL", "http://localhost:3000"),	
 	}
 }
 
