@@ -23,7 +23,7 @@ func Load() Config {
 		ProgramID:     env("SOLANA_PROGRAM_ID", "Edu1111111111111111111111111111111111111111"),
 		RegistryCSV:   env("REGISTRY_CSV", "internal/verify/registry.csv"),
 		RedisURL:      env("REDIS_URL", "redis://localhost:6379"),
-		FrontendURL:	 env("FRONTEND_URL", "http://localhost:3000"),	
+		FrontendURL:	 env("FRONTEND_URL", "http://localhost:3002"),	
 	}
 }
 

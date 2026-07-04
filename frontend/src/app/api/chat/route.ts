@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { askEdux } from '@/lib/edux'
-import { error } from 'console'
-import { stat } from 'fs'
 
 console.log('GROQ KEY', process.env.GROQ_API_KEY)
 

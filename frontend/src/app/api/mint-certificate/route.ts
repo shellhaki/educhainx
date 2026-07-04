@@ -1,7 +1,7 @@
-import { mintCertificateNFT } from '@/lib/metaplexServer'
-import { uploadMetadataToIPFS } from '@/lib/pinata'
-import { buildCertificateMetadata } from '@/lib/buildCertificateMetadata'
-import { metadata } from 'framer-motion/client'
+import { mintCertificateNFT } from "@/lib/metaplexServer";
+import { uploadMetadataToIPFS } from "@/lib/pinata";
+import { uploadMetadataToArweave } from "@/lib/uploadMetadataToArweave";
+import { buildCertificateMetadata } from "@/lib/buildCertificateMetadata";
 
 export async function POST(req: Request) {
   const {
@@ -16,15 +16,39 @@ export async function POST(req: Request) {
     completionDate,
     grade,
     certificateImageTxId,
-  } = await req.json()
+  } = await req.json();
 
-  const metadataUri = await uploadMetadataToIPFS(metadata)
+  const metadata = buildCertificateMetadata({
+    studentName,
+    studentEmail,
+    matricNumber,
+    courseTitle,
+    instructorName,
+    instructorDID,
+    institution,
+    completionDate,
+    grade,
+    certificateImageTxId,
+  });
 
-  const result = await mintCertificateNFT(studentWallet, metadataUri, courseTitle)
+  const [arweaveuri, ipfsuri] = await Promise.all([
+    uploadMetadataToArweave(metadata),
+    uploadMetadataToIPFS(metadata),
+  ]);
+
+  const result = await mintCertificateNFT(
+    studentWallet,
+    arweaveuri,
+    courseTitle,
+  );
 
   return Response.json({
     success: true,
-    signature: Buffer.from(result.signature).toString('base64'),
+    signature: Buffer.from(result.signature).toString("base64"),
     assetAddress: result.assetAddress.toString(),
-  })
+    metadataUris:{
+      primary:arweaveuri,
+      backup:ipfsuri
+    }
+  });
 }
